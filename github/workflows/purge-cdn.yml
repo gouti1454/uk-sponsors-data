@@ -1,0 +1,12 @@
+name: Purge jsDelivr Cache
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'sponsors.csv' ]
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr CDN
+        run: curl -sSf https://purge.jsdelivr.net/gh/gouti1454/uk-sponsors-data@main/sponsors.csv
